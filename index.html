@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Celulares e Acessórios | Catálogo & Pedido Automático</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#060606',
+            cardbg: '#101012',
+            surface: '#17171b',
+            rosegold: {
+              light: '#f3cfc3',
+              DEFAULT: '#d49a89',
+              dark: '#b07260',
+              metallic: '#e5b299'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #060606;
+      color: #f4f4f5;
+      overflow-x: hidden;
+    }
+
+    /* Gradiente metálico Rose Gold inspirado no logotipo */
+    .rose-gradient-text {
+      background: linear-gradient(135deg, #f5d6cb 0%, #d49a89 45%, #e8b8a8 75%, #b57664 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .rose-gradient-bg {
+      background: linear-gradient(135deg, #e5b299 0%, #c88977 50%, #d49a89 100%);
+    }
+
+    .rose-gradient-bg:hover {
+      background: linear-gradient(135deg, #f0c3ae 0%, #d49a89 50%, #e5b299 100%);
+    }
+
+    .rose-border {
+      border-color: rgba(212, 154, 137, 0.25);
+    }
+
+    .rose-border-hover:hover {
+      border-color: rgba(229, 178, 153, 0.65);
+      box-shadow: 0 8px 30px -10px rgba(212, 154, 137, 0.22);
+    }
+
+    /* Barra de rolagem estilizada */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0b0b0d;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #332724;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d49a89;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2.5s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#d49a89] selection:text-black">
+
+  <!-- Toast de Notificação -->
+  <div id="toast-container" class="fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-[100] flex flex-col gap-2 pointer-events-none w-11/12 max-w-md"></div>
+
+  <!-- Faixa Superior de Informações -->
+  <div class="bg-[#110d0c] border-b rose-border text-xs py-2 px-3">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-zinc-300">
+      <div class="flex items-center gap-3 flex-wrap">
+        <span class="inline-flex items-center gap-1.5 font-medium text-[#e5b299]">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+          📅 Atualizado: <strong id="catalog-date-badge">08/12/2026</strong>
+        </span>
+        <span class="hidden sm:inline text-zinc-600">|</span>
+        <span class="inline-flex items-center gap-1">📦 Enviamos para todo Brasil 🇧🇷</span>
+      </div>
+      <div class="flex items-center gap-2 ml-auto">
+        <a href="https://chat.whatsapp.com/EIA9F3seMUu1Gbw9gNBUKy" target="_blank" rel="noopener noreferrer"
+           class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 transition font-medium">
+          <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          Comunidade WhatsApp
+        </a>
+        <button onclick="openUpdateModal()"
+                class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#d49a89]/15 text-[#e5b299] border rose-border hover:bg-[#d49a89]/25 transition font-medium"
+                title="Colar nova tabela de fornecedor para atualizar preços">
+          ⚡ Atualizar Tabela
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal com Logotipo Estilizado Rose Gold -->
+  <header class="sticky top-0 z-40 bg-obsidian/95 backdrop-blur-md border-b rose-border">
+    <div class="max-w-7xl mx-auto px-4 py-3.5 flex items-center justify-between gap-4">
+      
+      <!-- Logotipo Customizado SVG fiel à identidade visual enviada -->
+      <a href="#" onclick="resetFilters(); return false;" class="flex items-center gap-3 group shrink-0">
+        <div class="relative w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center rounded-2xl bg-[#0e0c0c] border rose-border shadow-lg group-hover:border-[#e5b299]/60 transition">
+          <svg viewBox="0 0 120 110" class="w-10 h-10 sm:w-12 sm:h-12" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="roseMetal" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#f7dbd1"/>
+                <stop offset="45%" stop-color="#d49a89"/>
+                <stop offset="75%" stop-color="#e8b8a8"/>
+                <stop offset="100%" stop-color="#a86a59"/>
+              </linearGradient>
+            </defs>
+            <!-- Silhueta inclinada de smartphone -->
+            <g transform="rotate(-14 38 52)">
+              <rect x="16" y="14" width="44" height="76" rx="8" stroke="url(#roseMetal)" stroke-width="5.5" fill="#060606"/>
+              <line x1="32" y1="22" x2="44" y2="22" stroke="url(#roseMetal)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="26" cy="22" r="2" fill="url(#roseMetal)"/>
+              <circle cx="38" cy="81" r="3.2" fill="url(#roseMetal)"/>
+            </g>
+            <!-- Letra D estilizada sobreposta -->
+            <path d="M35 38 H66 C78 38 84 44 84 54 C84 64 78 70 66 70 H35" stroke="url(#roseMetal)" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="#060606"/>
+            <circle cx="35" cy="54" r="3.5" fill="url(#roseMetal)"/>
+            <!-- Arco sorriso metálico -->
+            <path d="M42 82 Q75 102 108 80" stroke="url(#roseMetal)" stroke-width="3" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-baseline gap-1.5">
+            <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight rose-gradient-text">Digital</span>
+            <span class="text-[10px] uppercase tracking-widest px-2 py-0.5 rounded-full bg-[#d49a89]/15 text-[#e5b299] border rose-border font-semibold">Fornecedor</span>
+          </div>
+          <p class="text-[10px] sm:text-xs tracking-[0.2em] text-zinc-400 uppercase font-medium">Celulares e Acessórios</p>
+        </div>
+      </a>
+
+      <!-- Barra de Busca Desktop -->
+      <div class="hidden md:flex flex-1 max-w-xl relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#d49a89]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+        </span>
+        <input id="search-input-desktop" type="text" oninput="handleSearch(this.value)"
+               placeholder="Buscar modelo, memória, cor ou valor (ex: 18 Pro Max, Poco X8, 256GB, Bordo)..."
+               class="w-full bg-[#121215] border rose-border rounded-2xl pl-10 pr-10 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-[#e5b299] transition" />
+        <button id="clear-search-desktop" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs p-1">✕</button>
+      </div>
+
+      <!-- Botão do Carrinho / Pedido Automático -->
+      <button onclick="toggleCartDrawer(true)"
+              class="relative inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl rose-gradient-bg text-black font-bold text-sm shadow-lg shadow-[#d49a89]/20 transition active:scale-95 shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+        </svg>
+        <div class="text-left leading-tight">
+          <span class="block text-[11px] font-semibold opacity-80">Meu Pedido</span>
+          <span id="header-cart-total" class="block text-xs sm:text-sm font-extrabold">R$ 0,00</span>
+        </div>
+        <span id="header-cart-count" class="ml-1 inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-black text-[#f3cfc3] text-xs font-extrabold">0</span>
+      </button>
+    </div>
+
+    <!-- Barra de Busca Mobile -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#d49a89]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/></svg>
+        </span>
+        <input id="search-input-mobile" type="text" oninput="handleSearch(this.value)"
+               placeholder="Buscar iPhone, Xiaomi, POCO, Realme, cor..."
+               class="w-full bg-[#121215] border rose-border rounded-xl pl-10 pr-9 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-[#e5b299]" />
+        <button id="clear-search-mobile" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-white text-xs p-1">✕</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Banner de Regras & Garantias do Fornecedor -->
+  <section class="max-w-7xl mx-auto w-full px-4 pt-5">
+    <div class="rounded-3xl bg-gradient-to-br from-[#161211] via-[#0f0f12] to-[#171110] border rose-border p-4 sm:p-5 shadow-xl">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-1.5">
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#d49a89]/20 text-[#f3cfc3] border rose-border">
+              🎄 TABELA ATUALIZADA • 08/12/2026
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-zinc-800/90 text-zinc-300 border border-zinc-700/70">
+              ⚡ Pedido Automático Sem Tabelas
+            </span>
+          </div>
+          <h1 class="text-lg sm:text-xl font-bold text-white">
+            Escolha os aparelhos, selecione a cor e gere seu pedido pronto para envio
+          </h1>
+          <p class="text-xs sm:text-sm text-zinc-400 mt-0.5">
+            Valores atualizados por cor e capacidade. Adicione ao carrinho e preencha seus dados de envio no final.
+          </p>
+        </div>
+
+        <!-- Selos de Garantia & Envio -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[11px] shrink-0">
+          <div class="rounded-2xl bg-black/50 border rose-border p-2.5">
+            <div class="font-bold text-[#e5b299] flex items-center gap-1">🍎 Apple Lacrados</div>
+            <div class="text-zinc-400 mt-0.5">1 Ano Garantia Apple</div>
+          </div>
+          <div class="rounded-2xl bg-black/50 border rose-border p-2.5">
+            <div class="font-bold text-amber-300 flex items-center gap-1">🛡️ Honor Global</div>
+            <div class="text-zinc-400 mt-0.5">2 Anos de Garantia</div>
+          </div>
+          <div class="rounded-2xl bg-black/50 border rose-border p-2.5">
+            <div class="font-bold text-sky-300 flex items-center gap-1">✅ Realme & Xiaomi</div>
+            <div class="text-zinc-400 mt-0.5">Realme c/ Anatel • Lacrados s/ garantia</div>
+          </div>
+          <div class="rounded-2xl bg-black/50 border border-amber-500/30 p-2.5">
+            <div class="font-bold text-amber-400 flex items-center gap-1">📦 Atenção Envio</div>
+            <div class="text-zinc-400 mt-0.5">Por conta e resp. do cliente</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegação por Categorias & Filtros -->
+  <nav class="max-w-7xl mx-auto w-full px-4 pt-5 pb-2 sticky top-[74px] md:top-[82px] z-30 bg-obsidian/90 backdrop-blur-md">
+    <div class="flex items-center justify-between gap-3">
+      <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-1">
+        <!-- Renderizado via JS -->
+      </div>
+
+      <div class="hidden sm:flex items-center gap-2 shrink-0">
+        <select id="sort-select" onchange="handleSort(this.value)"
+                class="bg-[#121215] border rose-border rounded-xl px-3 py-2 text-xs text-zinc-200 focus:outline-none focus:border-[#e5b299]">
+          <option value="default">Ordenar: Padrão Catálogo</option>
+          <option value="price-asc">Menor Preço</option>
+          <option value="price-desc">Maior Preço</option>
+          <option value="name-asc">Nome (A - Z)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Barra de Status dos Resultados -->
+    <div class="flex items-center justify-between text-xs text-zinc-400 mt-2 pb-2 border-b border-zinc-800/80">
+      <span id="results-counter">Carregando catálogo...</span>
+      <div class="flex items-center gap-3">
+        <select id="sort-select-mobile" onchange="handleSort(this.value)"
+                class="sm:hidden bg-[#121215] border rose-border rounded-lg px-2 py-1 text-[11px] text-zinc-200">
+          <option value="default">Ordenar: Padrão</option>
+          <option value="price-asc">Menor Preço</option>
+          <option value="price-desc">Maior Preço</option>
+          <option value="name-asc">A - Z</option>
+        </select>
+        <button id="reset-filters-btn" onclick="resetFilters()" class="hidden text-[#e5b299] hover:underline font-medium">
+          Limpar filtros
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Grade Principal do Catálogo -->
+  <main class="max-w-7xl mx-auto w-full px-4 py-4 flex-1">
+    <div id="catalog-container" class="space-y-8">
+      <!-- Seções e cards renderizados via JS -->
+    </div>
+
+    <!-- Estado Vazio de Busca -->
+    <div id="empty-state" class="hidden text-center py-16 px-4 rounded-3xl bg-[#101012] border rose-border my-6">
+      <div class="text-4xl mb-3">🔍</div>
+      <h3 class="text-lg font-bold text-white">Nenhum aparelho encontrado</h3>
+      <p class="text-sm text-zinc-400 mt-1 max-w-md mx-auto">Não encontramos produtos com esse termo ou filtro. Tente buscar por outro modelo, capacidade ou cor.</p>
+      <button onclick="resetFilters()" class="mt-4 px-5 py-2.5 rounded-xl rose-gradient-bg text-black font-bold text-sm">
+        Ver Todos os Produtos
+      </button>
+    </div>
+  </main>
+
+  <!-- Botão Flutuante Mobile para Abrir Pedido -->
+  <div id="mobile-floating-bar" class="fixed bottom-4 left-4 right-4 z-30 md:hidden transition-transform duration-300">
+    <button onclick="toggleCartDrawer(true)"
+            class="w-full py-3.5 px-5 rounded-2xl rose-gradient-bg text-black font-extrabold shadow-2xl shadow-black flex items-center justify-between">
+      <span class="flex items-center gap-2">
+        <span id="float-cart-count" class="bg-black text-[#f3cfc3] px-2.5 py-0.5 rounded-full text-xs">0 itens</span>
+        <span class="text-sm">Finalizar Pedido Automático</span>
+      </span>
+      <span id="float-cart-total" class="text-base">R$ 0,00</span>
+    </button>
+  </div>
+
+  <!-- Rodapé -->
+  <footer class="border-t rose-border bg-[#09090b] mt-12 pb-24 md:pb-8">
+    <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
+      <div class="text-center sm:text-left">
+        <p class="font-display font-bold text-sm rose-gradient-text">DIGITAL CELULARES E ACESSÓRIOS</p>
+        <p class="mt-1">📦 Enviamos para todo Brasil 🇧🇷 • ⚠️ Envio por conta e responsabilidade do comprador.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://chat.whatsapp.com/EIA9F3seMUu1Gbw9gNBUKy" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 hover:bg-emerald-500/25 font-semibold transition">
+          Entrar na Comunidade WhatsApp
+        </a>
+        <button onclick="openUpdateModal()" class="px-4 py-2 rounded-xl bg-zinc-900 border rose-border text-zinc-300 hover:text-white transition">
+          Atualizar Tabela
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DRAWER LATERAL: CARRINHO & PEDIDO AUTOMÁTICO -->
+  <div id="cart-drawer-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-lg bg-[#0d0d10] border-l rose-border z-50 translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    
+    <!-- Cabeçalho do Drawer -->
+    <div class="p-4 sm:p-5 border-b rose-border flex items-center justify-between bg-[#121113]">
+      <div>
+        <h2 class="font-display font-bold text-lg rose-gradient-text flex items-center gap-2">
+          🛍️ Pedido Automático
+        </h2>
+        <p class="text-xs text-zinc-400">Revise os aparelhos, preencha seus dados e envie direto</p>
+      </div>
+      <button onclick="toggleCartDrawer(false)" class="w-9 h-9 rounded-xl bg-zinc-800/80 hover:bg-zinc-700 text-zinc-300 flex items-center justify-center transition">
+        ✕
+      </button>
+    </div>
+
+    <!-- Conteúdo Rolável do Drawer -->
+    <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-6">
+      
+      <!-- Lista de Itens Selecionados -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-[#e5b299]">1. Aparelhos Selecionados</h3>
+          <button id="clear-cart-btn" onclick="clearCart()" class="hidden text-xs text-rose-400 hover:text-rose-300 underline">
+            Limpar lista
+          </button>
+        </div>
+
+        <div id="cart-items-list" class="space-y-2.5">
+          <!-- Renderizado via JS -->
+        </div>
+      </div>
+
+      <!-- Formulário de Dados do Cliente -->
+      <div id="checkout-form-section" class="border-t rose-border pt-5 space-y-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-[#e5b299]">2. Preenchimento do Pedido</h3>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-zinc-400 mb-1">Nome do Cliente ou Loja *</label>
+            <input id="client-name" type="text" oninput="saveCustomerForm(); updateOrderPreview();"
+                   placeholder="Ex: João Silva / CellTech Store"
+                   class="w-full bg-[#151519] border rose-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e5b299]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Seu WhatsApp *</label>
+            <input id="client-phone" type="tel" oninput="saveCustomerForm(); updateOrderPreview();"
+                   placeholder="Ex: (27) 99999-9999"
+                   class="w-full bg-[#151519] border rose-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e5b299]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Cidade / Estado (UF) *</label>
+            <input id="client-city" type="text" oninput="saveCustomerForm(); updateOrderPreview();"
+                   placeholder="Ex: Vitória - ES"
+                   class="w-full bg-[#151519] border rose-border rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e5b299]" />
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Forma de Pagamento</label>
+            <select id="client-payment" onchange="saveCustomerForm(); updateOrderPreview();"
+                    class="w-full bg-[#151519] border rose-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#e5b299]">
+              <option value="PIX à vista">PIX à vista</option>
+              <option value="TED / Transferência">TED / Transferência</option>
+              <option value="USDT / Cripto">USDT / Cripto</option>
+              <option value="A combinar com vendedor">A combinar com vendedor</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-zinc-400 mb-1">Forma de Envio / Frete</label>
+            <select id="client-shipping" onchange="saveCustomerForm(); updateOrderPreview();"
+                    class="w-full bg-[#151519] border rose-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-[#e5b299]">
+              <option value="Sedex (Correios)">Sedex (Correios)</option>
+              <option value="Azul Cargo Express">Azul Cargo Express</option>
+              <option value="Jadlog">Jadlog</option>
+              <option value="Motoboy / Portador">Motoboy / Portador</option>
+              <option value="Retirada Presencial">Retirada Presencial</option>
+            </select>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs text-zinc-400 mb-1">Observações (Opcional)</label>
+            <input id="client-notes" type="text" oninput="saveCustomerForm(); updateOrderPreview();"
+                   placeholder="Ex: Enviar vídeo dos lacres antes do despacho, seguro..."
+                   class="w-full bg-[#151519] border rose-border rounded-xl px-3.5 py-2 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-[#e5b299]" />
+          </div>
+        </div>
+
+        <!-- Aviso de Responsabilidade de Envio -->
+        <div class="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-xs text-amber-200/90 flex items-start gap-2">
+          <span class="text-base leading-none">📦</span>
+          <span><strong>ATENÇÃO:</strong> Envio por conta e responsabilidade do comprador. Confira os aparelhos e cores antes de finalizar.</span>
+        </div>
+
+        <!-- Prévia do Texto Automático -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-[#e5b299]">3. Resumo Gerado Automaticamente</h3>
+            <span class="text-[11px] text-zinc-500">Pronto para WhatsApp</span>
+          </div>
+          <pre id="order-text-preview" class="bg-[#08080a] border rose-border rounded-xl p-3 text-[11px] leading-relaxed text-zinc-300 whitespace-pre-wrap font-mono max-h-44 overflow-y-auto"></pre>
+        </div>
+
+        <!-- Número do Fornecedor Opcional -->
+        <div>
+          <label class="block text-[11px] text-zinc-400 mb-1">WhatsApp do Fornecedor (opcional - deixe em branco para escolher o contato no WhatsApp)</label>
+          <input id="seller-whatsapp" type="tel" oninput="saveCustomerForm()"
+                 placeholder="Ex: 5511999999999 (somente números com DDD)"
+                 class="w-full bg-[#151519] border rose-border rounded-xl px-3 py-2 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#e5b299]" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Rodapé Fixo do Drawer com Total e Botões de Ação -->
+    <div class="p-4 sm:p-5 border-t rose-border bg-[#121113] space-y-3">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="text-xs text-zinc-400 block">Total Estimado do Pedido</span>
+          <span id="drawer-items-summary" class="text-[11px] text-[#e5b299]">0 aparelhos</span>
+        </div>
+        <span id="drawer-total-price" class="text-2xl font-extrabold rose-gradient-text">R$ 0,00</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="copyOrderToClipboard()"
+                class="py-3 px-3 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-xs sm:text-sm border border-zinc-700 flex items-center justify-center gap-1.5 transition active:scale-95">
+          📋 Copiar Pedido
+        </button>
+        <button onclick="sendOrderToWhatsApp()"
+                class="py-3 px-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-500/20 transition active:scale-95">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          Enviar no WhatsApp
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL: ATUALIZAÇÃO RÁPIDA DE TABELA (PARA O DONO DA LOJA) -->
+  <div id="update-modal" class="fixed inset-0 bg-black/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+    <div class="bg-[#121216] border rose-border rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b rose-border pb-3">
+        <div>
+          <h3 class="font-display font-bold text-lg rose-gradient-text">⚡ Atualizar Tabela do Fornecedor</h3>
+          <p class="text-xs text-zinc-400">Cole abaixo a nova lista de preços do WhatsApp para atualizar automaticamente a loja.</p>
+        </div>
+        <button onclick="closeUpdateModal()" class="w-8 h-8 rounded-xl bg-zinc-800 text-zinc-300 hover:text-white">✕</button>
+      </div>
+
+      <div class="space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <label class="text-zinc-300 font-medium">Data da Nova Tabela:</label>
+          <input id="new-table-date" type="text" value="08/12/2026" class="bg-[#0a0a0d] border rose-border rounded-lg px-3 py-1.5 text-white w-36" />
+        </div>
+
+        <textarea id="raw-table-input" rows="9"
+                  placeholder="Cole aqui o texto completo das listas (Apple, Xiaomi, POCO, Realme, Honor, Huawei, Infinix, Blackview, Hotwav)..."
+                  class="w-full bg-[#09090c] border rose-border rounded-2xl p-3.5 text-xs text-zinc-200 placeholder-zinc-600 focus:outline-none focus:border-[#e5b299] font-mono"></textarea>
+
+        <div class="text-[11px] text-zinc-400 bg-black/40 p-3 rounded-xl border border-zinc-800">
+          💡 <strong>Dica:</strong> O sistema reconhece automaticamente cabeçalhos de marca (<code>IPHONE</code>, <code>XIAOMI</code>, <code>POCO</code>, <code>TABLET</code>, <code>REALME</code>, <code>HONOR</code>, <code>HUAWEI</code>, <code>INFINIX</code>, <code>BLACKVIEW</code>, <code>HOTWAV</code>), modelos com <code>▸</code> ou <code>▪️</code>, preços com <code>$</code> e variações de cores com preços individuais.
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+        <button onclick="restoreDefaultCatalog()" class="px-3.5 py-2 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-zinc-400 hover:text-white text-xs border border-zinc-800 transition">
+          Restaurar Tabela Original (08/12/2026)
+        </button>
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="closeUpdateModal()" class="px-4 py-2 rounded-xl bg-zinc-800 text-zinc-300 text-xs font-semibold">Cancelar</button>
+          <button onclick="processRawTable()" class="px-5 py-2.5 rounded-xl rose-gradient-bg text-black font-bold text-xs shadow-lg">
+            Processar e Salvar Tabela
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BANCO DE DADOS COMPLETO DO CATÁLOGO (08/12/2026)
+    // =========================================================================
+    const DEFAULT_DATE = "08/12/2026";
+
+    const DEFAULT_CATALOG = [
+      // ===================== APPLE IPHONE =====================
+      {
+        id: "iphone-duo-2tb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone DUO",
+        specs: "2TB • eSIM Americano",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Night Sky", price: 23500 },
+          { color: "Star White", price: 23500 }
+        ]
+      },
+      {
+        id: "iphone-duo-1tb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone DUO",
+        specs: "1TB • eSIM Americano",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Night Sky", price: 21100 },
+          { color: "Star White", price: 21600 }
+        ]
+      },
+      {
+        id: "iphone-duo-512gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone DUO",
+        specs: "512GB • eSIM Americano",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Night Sky", price: 15500 },
+          { color: "Star White", price: 15500 }
+        ]
+      },
+      {
+        id: "iphone-duo-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone DUO",
+        specs: "256GB • eSIM Americano",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Night Sky", price: 14250 },
+          { color: "Star White", price: 14650 }
+        ]
+      },
+      {
+        id: "iphone-18-pro-max-1tb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 18 Pro Max",
+        specs: "1TB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Black", price: 13150 },
+          { color: "Bordo", price: 13600 },
+          { color: "Blue", price: 13350 },
+          { color: "Silver", price: 13650 }
+        ]
+      },
+      {
+        id: "iphone-18-pro-max-512gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 18 Pro Max",
+        specs: "512GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Black", price: 10450 },
+          { color: "Bordo", price: 10650 },
+          { color: "Blue", price: 10450 },
+          { color: "Silver", price: 10550 }
+        ]
+      },
+      {
+        id: "iphone-18-pro-max-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 18 Pro Max",
+        specs: "256GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Black", price: 8550 },
+          { color: "Bordo", price: 8900 },
+          { color: "Blue", price: 8700 },
+          { color: "Silver", price: 8750 }
+        ]
+      },
+      {
+        id: "iphone-18-pro-1tb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 18 Pro",
+        specs: "1TB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Blue", price: 12500 },
+          { color: "Bordo", price: 12850 },
+          { color: "Silver", price: 12350 }
+        ]
+      },
+      {
+        id: "iphone-18-pro-512gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 18 Pro",
+        specs: "512GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Bordo", price: 10050 },
+          { color: "Blue", price: 10200 },
+          { color: "Silver", price: 10350 }
+        ]
+      },
+      {
+        id: "iphone-18-pro-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 18 Pro",
+        specs: "256GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Black", price: 8300 },
+          { color: "Bordo", price: 8400 },
+          { color: "Blue", price: 8350 },
+          { color: "Silver", price: 8550 }
+        ]
+      },
+      {
+        id: "iphone-17-pro-max-512gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17 Pro Max",
+        specs: "512GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Orange", price: 8550 },
+          { color: "Blue", price: 8850 },
+          { color: "Silver", price: 8850 }
+        ]
+      },
+      {
+        id: "iphone-17-pro-max-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17 Pro Max",
+        specs: "256GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Orange", price: 7550 },
+          { color: "Blue", price: 7650 },
+          { color: "Silver", price: 7990 }
+        ]
+      },
+      {
+        id: "iphone-17-pro-512gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17 Pro",
+        specs: "512GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Orange", price: 8250 },
+          { color: "Azul", price: 8850 },
+          { color: "Silver", price: 8990 }
+        ]
+      },
+      {
+        id: "iphone-17-pro-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17 Pro",
+        specs: "256GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Orange", price: 7400 },
+          { color: "Blue", price: 7750 },
+          { color: "Silver", price: 7750 }
+        ]
+      },
+      {
+        id: "iphone-17-air-512gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17 Air",
+        specs: "512GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Cloud White", price: 6700 },
+          { color: "Light Gold", price: 6700 },
+          { color: "Sky Blue", price: 6700 },
+          { color: "Space Black", price: 6700 }
+        ]
+      },
+      {
+        id: "iphone-17-air-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17 Air",
+        specs: "256GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Light Gold", price: 5900 },
+          { color: "Sky Blue", price: 5750 },
+          { color: "Space Black", price: 5750 }
+        ]
+      },
+      {
+        id: "iphone-17-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17",
+        specs: "256GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Black", price: 5450 },
+          { color: "Lavander", price: 5500 },
+          { color: "Blue", price: 5450 },
+          { color: "Green", price: 5450 },
+          { color: "White", price: 5550 }
+        ]
+      },
+      {
+        id: "iphone-17e-512gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 17E",
+        specs: "512GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Pink", price: 5100 },
+          { color: "Silver", price: 5100 },
+          { color: "Black", price: 5100 }
+        ]
+      },
+      {
+        id: "iphone-16-128gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 16",
+        specs: "128GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Black", price: 4550 },
+          { color: "Pink", price: 4650 },
+          { color: "Green", price: 4400 },
+          { color: "Blue", price: 4470 },
+          { color: "White", price: 4550 }
+        ]
+      },
+      {
+        id: "iphone-15-256gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 15",
+        specs: "256GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Pink", price: 4500 }
+        ]
+      },
+      {
+        id: "iphone-15-128gb",
+        category: "Apple",
+        brand: "Apple",
+        name: "iPhone 15",
+        specs: "128GB",
+        badge: "1 Ano Garantia Apple",
+        warranty: "Lacrado • 1 Ano Garantia Apple",
+        variants: [
+          { color: "Black", price: 3800 },
+          { color: "Blue", price: 3800 },
+          { color: "Pink", price: 3850 }
+        ]
+      },
+
+      // ===================== XIAOMI (GLOBAL) =====================
+      {
+        id: "redmi-a7-3-64",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi A7",
+        specs: "3+64GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 750 },
+          { color: "Azul", price: 750 },
+          { color: "Roxo", price: 750 }
+        ]
+      },
+      {
+        id: "redmi-a7-pro-4-64",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi A7 Pro",
+        specs: "4+64GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 770 },
+          { color: "Azul", price: 770 },
+          { color: "Verde", price: 770 }
+        ]
+      },
+      {
+        id: "redmi-a7-pro-4-128",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi A7 Pro",
+        specs: "4+128GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Azul", price: 920 }
+        ]
+      },
+      {
+        id: "redmi-15c-4-128",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi 15C",
+        specs: "4+128GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Verde", price: 970 }
+        ]
+      },
+      {
+        id: "redmi-15c-8-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi 15C",
+        specs: "8+256GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Verde", price: 1130 }
+        ]
+      },
+      {
+        id: "redmi-17-4-128",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi 17",
+        specs: "4+128GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1090 },
+          { color: "Azul", price: 1090 },
+          { color: "Verde", price: 1090 },
+          { color: "Morado", price: 1090 }
+        ]
+      },
+      {
+        id: "redmi-17-4-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi 17",
+        specs: "4+256GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1260 },
+          { color: "Azul", price: 1260 },
+          { color: "Verde", price: 1260 },
+          { color: "Morado", price: 1260 }
+        ]
+      },
+      {
+        id: "redmi-17-6-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi 17",
+        specs: "6+256GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1410 },
+          { color: "Azul", price: 1410 },
+          { color: "Verde", price: 1410 },
+          { color: "Roxo", price: 1410 }
+        ]
+      },
+      {
+        id: "note-15-6-128",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 15",
+        specs: "6+128GB • +NFC",
+        badge: "+NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1300 },
+          { color: "Verde", price: 1300 }
+        ]
+      },
+      {
+        id: "note-15-pro-8-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 15 Pro",
+        specs: "8+256GB • 5G",
+        badge: "5G Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2030 },
+          { color: "Azul", price: 2030 }
+        ]
+      },
+      {
+        id: "note-15-pro-8-512",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 15 Pro",
+        specs: "8+512GB • 5G",
+        badge: "5G Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Azul", price: 2180 },
+          { color: "Roxo", price: 2180 }
+        ]
+      },
+      {
+        id: "note-15-pro-plus-8-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 15 Pro Plus",
+        specs: "8+256GB • 5G",
+        badge: "5G Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2250 },
+          { color: "Azul", price: 2250 },
+          { color: "Café Moca", price: 2250 }
+        ]
+      },
+      {
+        id: "note-15-pro-plus-12-512",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 15 Pro Plus",
+        specs: "12+512GB • 5G",
+        badge: "5G Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2640 }
+        ]
+      },
+      {
+        id: "note-17-4-128",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17",
+        specs: "4+128GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1250 },
+          { color: "Sky Teal", price: 1250 },
+          { color: "Roxo", price: 1250 }
+        ]
+      },
+      {
+        id: "note-17-6-128",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17",
+        specs: "6+128GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1340 },
+          { color: "Sky Teal", price: 1340 },
+          { color: "Roxo", price: 1340 }
+        ]
+      },
+      {
+        id: "note-17-6-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17",
+        specs: "6+256GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1470 },
+          { color: "Sky Teal", price: 1470 }
+        ]
+      },
+      {
+        id: "note-17-8-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17",
+        specs: "8+256GB • Global",
+        badge: "Global • Lacrado",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1550 },
+          { color: "Sky Teal", price: 1550 },
+          { color: "Roxo", price: 1550 }
+        ]
+      },
+      {
+        id: "note-17-6-128-5g",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17 (5G)",
+        specs: "6+128GB • 5G+NFC",
+        badge: "5G + NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1550 },
+          { color: "Team", price: 1550 },
+          { color: "Roxo", price: 1550 }
+        ]
+      },
+      {
+        id: "note-17-6-256-5g",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17 (5G)",
+        specs: "6+256GB • 5G+NFC",
+        badge: "5G + NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1740 },
+          { color: "Sky Teal", price: 1740 },
+          { color: "Roxo", price: 1740 }
+        ]
+      },
+      {
+        id: "note-17-pro-6-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17 Pro",
+        specs: "6+256GB • 5G+NFC",
+        badge: "5G + NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2070 },
+          { color: "Azul", price: 2070 }
+        ]
+      },
+      {
+        id: "note-17-pro-8-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17 Pro",
+        specs: "8+256GB • 5G+NFC",
+        badge: "5G + NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2180 },
+          { color: "Azul", price: 2180 },
+          { color: "Orange", price: 2180 }
+        ]
+      },
+      {
+        id: "note-17-pro-8-512",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17 Pro",
+        specs: "8+512GB • 5G+NFC",
+        badge: "5G + NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2520 },
+          { color: "Azul", price: 2520 },
+          { color: "Orange", price: 2520 },
+          { color: "Roxo", price: 2520 }
+        ]
+      },
+      {
+        id: "note-17-pro-max-8-256",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17 Pro Max",
+        specs: "8+256GB • 5G+NFC",
+        badge: "5G + NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2650 },
+          { color: "Cloud", price: 2650 },
+          { color: "Verde", price: 2650 },
+          { color: "Roxo", price: 2650 },
+          { color: "Rosa Nube", price: 2650 }
+        ]
+      },
+      {
+        id: "note-17-pro-max-8-512",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Redmi Note 17 Pro Max",
+        specs: "8+512GB • 5G+NFC",
+        badge: "5G + NFC",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2900 },
+          { color: "Verde", price: 2900 },
+          { color: "Morado", price: 2900 },
+          { color: "Rosa Cloud", price: 2900 }
+        ]
+      },
+      {
+        id: "mi-11t-8-128",
+        category: "Xiaomi",
+        brand: "Xiaomi",
+        name: "Mi 11T",
+        specs: "8+128GB • 5G",
+        badge: "5G Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Azul", price: 1500 }
+        ]
+      },
+
+      // ===================== POCO (GLOBAL) =====================
+      {
+        id: "poco-c71-4-128",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO C71",
+        specs: "4+128GB • Global",
+        badge: "POCO Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 870 },
+          { color: "Azul", price: 870 },
+          { color: "Gold", price: 870 }
+        ]
+      },
+      {
+        id: "poco-c85-6-128",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO C85",
+        specs: "6+128GB • Global",
+        badge: "POCO Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Roxo", price: 1010 }
+        ]
+      },
+      {
+        id: "poco-c81-pro-4-64",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO C81 Pro",
+        specs: "4+64GB • Global",
+        badge: "POCO Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 770 },
+          { color: "Verde", price: 770 },
+          { color: "Dourado", price: 770 }
+        ]
+      },
+      {
+        id: "poco-c81-pro-4-128",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO C81 Pro",
+        specs: "4+128GB • Global",
+        badge: "POCO Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 900 },
+          { color: "Gold", price: 900 },
+          { color: "Verde", price: 900 }
+        ]
+      },
+      {
+        id: "poco-c81-pro-4-256",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO C81 Pro",
+        specs: "4+256GB • Global",
+        badge: "POCO Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1050 },
+          { color: "Verde", price: 1050 },
+          { color: "Gold", price: 1050 }
+        ]
+      },
+      {
+        id: "poco-c95-pro-8-256",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO C95 Pro",
+        specs: "8+256GB • Global",
+        badge: "POCO Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1430 },
+          { color: "Azul", price: 1430 },
+          { color: "Verde", price: 1430 }
+        ]
+      },
+      {
+        id: "poco-m8-12-512",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO M8",
+        specs: "12+512GB • 5G",
+        badge: "5G • 12GB RAM",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Verde", price: 1830 },
+          { color: "Silver", price: 1830 }
+        ]
+      },
+      {
+        id: "poco-x8s-8-256",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO X8S",
+        specs: "8+256GB • 5G",
+        badge: "5G Performance",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2610 },
+          { color: "Azul", price: 2610 },
+          { color: "Branco", price: 2610 }
+        ]
+      },
+      {
+        id: "poco-x8s-12-512",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO X8S",
+        specs: "12+512GB • 5G",
+        badge: "5G • 12GB RAM",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 3140 },
+          { color: "Azul", price: 3140 },
+          { color: "Branco", price: 3140 }
+        ]
+      },
+      {
+        id: "poco-x8-pro-8-256",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO X8 Pro",
+        specs: "8+256GB • 5G",
+        badge: "5G Pro",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Branco", price: 2630 }
+        ]
+      },
+      {
+        id: "poco-x8-pro-8-512",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO X8 Pro",
+        specs: "8+512GB • 5G",
+        badge: "5G Pro",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2820 },
+          { color: "Branco", price: 2820 }
+        ]
+      },
+      {
+        id: "poco-x8-pro-12-512",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO X8 Pro",
+        specs: "12+512GB • 5G",
+        badge: "5G Pro • 12GB",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 2900 },
+          { color: "Branco", price: 2900 },
+          { color: "Amarelo", price: 2870 },
+          { color: "Verde", price: 2870 }
+        ]
+      },
+      {
+        id: "poco-x8-pro-max-12-512",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO X8 Pro Max",
+        specs: "12+512GB • 5G",
+        badge: "5G Flagship",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Azul", price: 3610 }
+        ]
+      },
+      {
+        id: "poco-f8-pro-12-256",
+        category: "Xiaomi",
+        brand: "POCO",
+        name: "POCO F8 Pro",
+        specs: "12+256GB • 5G",
+        badge: "5G Série F",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Azul", price: 3260 }
+        ]
+      },
+
+      // ===================== TABLETS =====================
+      {
+        id: "redmi-pad-2-97-4-128",
+        category: "Tablets",
+        brand: "Xiaomi",
+        name: "Redmi Pad 2 (9.7\")",
+        specs: "4+128GB • Tela 9.7”",
+        badge: "Tablet Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Grey", price: 1100 },
+          { color: "Silver", price: 1100 }
+        ]
+      },
+      {
+        id: "redmi-pad-2-11-4-128",
+        category: "Tablets",
+        brand: "Xiaomi",
+        name: "Redmi Pad 2 (11\")",
+        specs: "4+128GB • Tela 11”",
+        badge: "Tablet Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Grey", price: 1220 },
+          { color: "Verde", price: 1220 },
+          { color: "Roxo", price: 1240 }
+        ]
+      },
+      {
+        id: "redmi-pad-2-11-4-256",
+        category: "Tablets",
+        brand: "Xiaomi",
+        name: "Redmi Pad 2 (11\")",
+        specs: "4+256GB • Tela 11”",
+        badge: "Tablet Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Gris", price: 1320 },
+          { color: "Verde", price: 1320 }
+        ]
+      },
+      {
+        id: "redmi-pad-2-pro-8-256",
+        category: "Tablets",
+        brand: "Xiaomi",
+        name: "Redmi Pad 2 Pro",
+        specs: "8+256GB • Global",
+        badge: "Tablet Pro",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Grey", price: 1870 }
+        ]
+      },
+      {
+        id: "honor-pad-x8a-chip",
+        category: "Tablets",
+        brand: "Honor",
+        name: "Honor Pad X8A Chip (W03)",
+        specs: "4+128GB • Entrada Chip",
+        badge: "2 Anos Garantia",
+        warranty: "Global • 2 Anos de Garantia",
+        variants: [
+          { color: "Grey", price: 1120 }
+        ]
+      },
+      {
+        id: "huawei-matepad-se-11",
+        category: "Tablets",
+        brand: "Huawei",
+        name: "Huawei MatePad SE 11\" WiFi",
+        specs: "4+128GB • Tela 11”",
+        badge: "Tablet Huawei",
+        warranty: "Lacrado",
+        variants: [
+          { color: "BLK", price: 1010 }
+        ]
+      },
+      {
+        id: "huawei-matepad-mini-88",
+        category: "Tablets",
+        brand: "Huawei",
+        name: "Huawei MatePad Mini 8.8\" WiFi",
+        specs: "8+256GB • Tela 8.8”",
+        badge: "Tablet Huawei",
+        warranty: "Lacrado",
+        variants: [
+          { color: "BLK", price: 3100 }
+        ]
+      },
+      {
+        id: "capa-huawei-matepad-mini",
+        category: "Tablets",
+        brand: "Huawei",
+        name: "Capa Huawei MatePad Mini Folio",
+        specs: "Acessório Original",
+        badge: "Acessório",
+        warranty: "Lacrado",
+        variants: [
+          { color: "BLK", price: 210 },
+          { color: "Green", price: 210 }
+        ]
+      },
+
+      // ===================== REALME (COM ANATEL) =====================
+      {
+        id: "realme-note-80-4-128",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme Note 80",
+        specs: "4+128GB • Com Anatel",
+        badge: "Com Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Preto", price: 1010 },
+          { color: "Azul", price: 1010 }
+        ]
+      },
+      {
+        id: "realme-note-80s-4-256",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme Note 80S",
+        specs: "4+256GB • Com Anatel",
+        badge: "Com Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Preto", price: 1150 },
+          { color: "Azul", price: 1150 }
+        ]
+      },
+      {
+        id: "realme-c100i-4-128",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C100I",
+        specs: "4+128GB • +NFC • Anatel",
+        badge: "+NFC • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Grey", price: 1050 },
+          { color: "Roxo", price: 1050 }
+        ]
+      },
+      {
+        id: "realme-c100i-4-256",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C100I",
+        specs: "4+256GB • +NFC • Anatel",
+        badge: "+NFC • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Grey", price: 1290 },
+          { color: "Roxo", price: 1290 }
+        ]
+      },
+      {
+        id: "realme-c100x-4-128",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C100X",
+        specs: "4+128GB • +NFC • Anatel",
+        badge: "+NFC • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Azul", price: 1200 },
+          { color: "Gold", price: 1200 }
+        ]
+      },
+      {
+        id: "realme-c100x-4-256",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C100X",
+        specs: "4+256GB • +NFC • Anatel",
+        badge: "+NFC • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Azul", price: 1370 },
+          { color: "Gold", price: 1370 }
+        ]
+      },
+      {
+        id: "realme-c100x-8-256",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C100X",
+        specs: "8+256GB • +NFC • Anatel",
+        badge: "+NFC • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Azul", price: 1500 },
+          { color: "Gold", price: 1500 }
+        ]
+      },
+      {
+        id: "realme-p4-lite-4-128",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme P4 Lite",
+        specs: "4+128GB • Com Anatel",
+        badge: "Com Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Titan Grey", price: 1110 },
+          { color: "Shadow Grey", price: 1110 }
+        ]
+      },
+      {
+        id: "realme-c73-8-256",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C73",
+        specs: "8+256GB • +NFC • Anatel",
+        badge: "+NFC • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Verde", price: 1100 }
+        ]
+      },
+      {
+        id: "realme-c75-8-256-5g",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C75 (5G)",
+        specs: "8+256GB • 5G • Anatel",
+        badge: "5G • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Preto", price: 1290 },
+          { color: "Gold", price: 1290 }
+        ]
+      },
+      {
+        id: "realme-c85-8-256-nfc",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C85",
+        specs: "8+256GB • +NFC • Anatel",
+        badge: "+NFC • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Preto", price: 1500 },
+          { color: "Azul", price: 1500 }
+        ]
+      },
+      {
+        id: "realme-c85-8-256-5g",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme C85 (5G)",
+        specs: "8+256GB • 5G • Anatel",
+        badge: "5G • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Verde", price: 1640 },
+          { color: "Roxo", price: 1640 }
+        ]
+      },
+      {
+        id: "realme-p4-power-12-512",
+        category: "Realme",
+        brand: "Realme",
+        name: "Realme P4 Power",
+        specs: "12+512GB • 5G • Anatel",
+        badge: "5G • 12GB • Anatel",
+        warranty: "Com Selo Anatel",
+        variants: [
+          { color: "Orange", price: 3010 },
+          { color: "Silver", price: 3010 }
+        ]
+      },
+
+      // ===================== HONOR (2 ANOS DE GARANTIA) =====================
+      {
+        id: "honor-x7d-8-256",
+        category: "Honor",
+        brand: "Honor",
+        name: "Honor X7D",
+        specs: "8+256GB • +NFC",
+        badge: "2 Anos Garantia",
+        warranty: "Global • 2 Anos de Garantia",
+        variants: [
+          { color: "Preto", price: 1310 },
+          { color: "Azul", price: 1310 },
+          { color: "Plata", price: 1310 },
+          { color: "Gold", price: 1310 }
+        ]
+      },
+      {
+        id: "honor-play20c-4-64",
+        category: "Honor",
+        brand: "Honor",
+        name: "Honor Play20C",
+        specs: "4+64GB • Global",
+        badge: "2 Anos Garantia",
+        warranty: "Global • 2 Anos de Garantia",
+        variants: [
+          { color: "Preto", price: 770 },
+          { color: "Gold", price: 770 },
+          { color: "Verde", price: 770 }
+        ]
+      },
+      {
+        id: "honor-play20a-4-128",
+        category: "Honor",
+        brand: "Honor",
+        name: "Honor Play20A",
+        specs: "4+128GB • Global",
+        badge: "2 Anos Garantia",
+        warranty: "Global • 2 Anos de Garantia",
+        variants: [
+          { color: "Preto", price: 910 },
+          { color: "Azul", price: 910 },
+          { color: "Roxo", price: 910 }
+        ]
+      },
+
+      // ===================== HUAWEI =====================
+      {
+        id: "huawei-pura-80-12-256",
+        category: "Huawei",
+        brand: "Huawei",
+        name: "Huawei Pura 80",
+        specs: "12+256GB • Sem Fonte",
+        badge: "Sem Fonte",
+        warranty: "Lacrado • Sem Fonte",
+        variants: [
+          { color: "Preto", price: 2580 }
+        ]
+      },
+      {
+        id: "huawei-pura-80-pro-12-512",
+        category: "Huawei",
+        brand: "Huawei",
+        name: "Huawei Pura 80 Pro",
+        specs: "12+512GB • Sem Fonte",
+        badge: "Sem Fonte",
+        warranty: "Lacrado • Sem Fonte",
+        variants: [
+          { color: "Branco", price: 3675 }
+        ]
+      },
+      {
+        id: "huawei-nova-15-max-8-256",
+        category: "Huawei",
+        brand: "Huawei",
+        name: "Huawei Nova 15 Max",
+        specs: "8+256GB • +NFC • Sem Fonte",
+        badge: "+NFC • Sem Fonte",
+        warranty: "Lacrado • Sem Fonte",
+        variants: [
+          { color: "BLK", price: 2180 },
+          { color: "Gold", price: 2180 }
+        ]
+      },
+
+      // ===================== INFINIX / BLACKVIEW / HOTWAV =====================
+      {
+        id: "infinix-hot-70-4-256",
+        category: "Outros",
+        brand: "Infinix",
+        name: "Infinix Hot 70",
+        specs: "4+256GB • +NFC",
+        badge: "+NFC Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 1210 },
+          { color: "Roxo", price: 1210 }
+        ]
+      },
+      {
+        id: "blackview-wave-10-8-128",
+        category: "Outros",
+        brand: "Blackview",
+        name: "Blackview Wave 10",
+        specs: "8+128GB",
+        badge: "8GB RAM",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 800 },
+          { color: "Azul", price: 800 }
+        ]
+      },
+      {
+        id: "blackview-wave-10-8-256",
+        category: "Outros",
+        brand: "Blackview",
+        name: "Blackview Wave 10",
+        specs: "8+256GB",
+        badge: "8GB RAM",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 900 }
+        ]
+      },
+      {
+        id: "hotwav-x100-mecha-6-128",
+        category: "Outros",
+        brand: "Hotwav",
+        name: "Hotwav X100 Mecha",
+        specs: "6+128GB • Global",
+        badge: "Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Gold", price: 760 },
+          { color: "Branco", price: 760 }
+        ]
+      },
+      {
+        id: "hotwav-a17-pro-max-3-64",
+        category: "Outros",
+        brand: "Hotwav",
+        name: "Hotwav A17 Pro Max",
+        specs: "3+64GB • Global",
+        badge: "Custo-Benefício",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 630 },
+          { color: "Silver", price: 630 },
+          { color: "Orange", price: 630 },
+          { color: "Red", price: 630 }
+        ]
+      },
+      {
+        id: "hotwav-a17-pro-max-4-128",
+        category: "Outros",
+        brand: "Hotwav",
+        name: "Hotwav A17 Pro Max",
+        specs: "4+128GB • Global",
+        badge: "Global",
+        warranty: "Lacrado • Sem Garantia",
+        variants: [
+          { color: "Preto", price: 750 },
+          { color: "Silver", price: 750 },
+          { color: "Orange", price: 750 },
+          { color: "Red", price: 790 }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. ESTADO DA APLICAÇÃO & PERSISTÊNCIA (LOCALSTORAGE)
+    // =========================================================================
+    const STORAGE_KEYS = {
+      CATALOG: "digital_fornecedor_catalog_v1",
+      DATE: "digital_fornecedor_date_v1",
+      CART: "digital_fornecedor_cart_v1",
+      CUSTOMER: "digital_fornecedor_customer_v1"
+    };
+
+    let catalog = [];
+    let catalogDate = DEFAULT_DATE;
+    let activeCategory = "Todos";
+    let searchQuery = "";
+    let sortBy = "default";
+    let selectedVariantIndex = {}; // { productId: index }
+    let cart = []; // [{ key, productId, name, brand, specs, color, price, qty }]
+
+    const CATEGORIES = [
+      { id: "Todos", label: "Todos", icon: "✨" },
+      { id: "Apple", label: "Apple / iPhone", icon: "🍎" },
+      { id: "Xiaomi", label: "Xiaomi & POCO", icon: "📱" },
+      { id: "Tablets", label: "Tablets", icon: "📟" },
+      { id: "Realme", label: "Realme", icon: "⚡" },
+      { id: "Honor", label: "Honor", icon: "🛡️" },
+      { id: "Huawei", label: "Huawei", icon: "📡" },
+      { id: "Outros", label: "Infinix / Blackview / Hotwav", icon: "🔥" }
+    ];
+
+    // =========================================================================
+    // 3. MAPEAMENTO VISUAL DE CORES (SWATCHES)
+    // =========================================================================
+    function getColorHex(colorName) {
+      const c = colorName.toLowerCase().trim();
+      if (c.includes("night sky") || c.includes("space black") || c.includes("black") || c.includes("preto") || c === "blk") return "#18181b";
+      if (c.includes("star white") || c.includes("cloud white") || c.includes("white") || c.includes("branco") || c === "cloud") return "#f8fafc";
+      if (c.includes("bordo")) return "#6b1426";
+      if (c.includes("sky blue") || c.includes("team")) return "#38bdf8";
+      if (c.includes("sky teal")) return "#14b8a6";
+      if (c.includes("blue") || c.includes("azul")) return "#2563eb";
+      if (c.includes("silver") || c.includes("plata") || c.includes("gris") || c.includes("grey")) return "#a1a1aa";
+      if (c.includes("titan grey") || c.includes("shadow grey")) return "#52525b";
+      if (c.includes("light gold") || c.includes("gold") || c.includes("dourado")) return "#eab308";
+      if (c.includes("orange")) return "#f97316";
+      if (c.includes("amarelo") || c.includes("yellow")) return "#facc15";
+      if (c.includes("green") || c.includes("verde")) return "#16a34a";
+      if (c.includes("lavander") || c.includes("roxo") || c.includes("morado") || c.includes("purple")) return "#9333ea";
+      if (c.includes("rosa nube") || c.includes("rosa cloud") || c.includes("pink") || c.includes("rosa")) return "#f472b6";
+      if (c.includes("red") || c.includes("vermelho")) return "#dc2626";
+      if (c.includes("café") || c.includes("moca")) return "#6f4e37";
+      return "#d49a89";
+    }
+
+    // Formatação monetária brasileira
+    function formatBRL(value) {
+      return Number(value).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL",
+        minimumFractionDigits: 2
+      });
+    }
+
+    // =========================================================================
+    // 4. INICIALIZAÇÃO
+    // =========================================================================
+    window.addEventListener("DOMContentLoaded", () => {
+      loadFromStorage();
+      renderCategoryTabs();
+      renderCatalog();
+      renderCart();
+      loadCustomerForm();
+      updateOrderPreview();
+    });
+
+    function loadFromStorage() {
+      try {
+        const savedCatalog = localStorage.getItem(STORAGE_KEYS.CATALOG);
+        const savedDate = localStorage.getItem(STORAGE_KEYS.DATE);
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+
+        catalog = savedCatalog ? JSON.parse(savedCatalog) : JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+        catalogDate = savedDate || DEFAULT_DATE;
+        cart = savedCart ? JSON.parse(savedCart) : [];
+      } catch (e) {
+        catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+        catalogDate = DEFAULT_DATE;
+        cart = [];
+      }
+      document.getElementById("catalog-date-badge").textContent = catalogDate;
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 5. FILTROS, BUSCA E RENDERIZAÇÃO DO CATÁLOGO
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById("category-tabs");
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = activeCategory === cat.id;
+        const count = cat.id === "Todos"
+          ? catalog.length
+          : catalog.filter(p => p.category === cat.id).length;
+
+        return `
+          <button onclick="selectCategory('${cat.id}')"
+                  class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold transition border ${
+                    isActive
+                      ? "rose-gradient-bg text-black border-transparent shadow-md shadow-[#d49a89]/20 font-bold"
+                      : "bg-[#121215] text-zinc-300 rose-border hover:border-[#e5b299]/60 hover:text-white"
+                  }">
+            <span>${cat.icon}</span>
+            <span>${cat.label}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${
+              isActive ? "bg-black/20 text-black font-extrabold" : "bg-zinc-800 text-zinc-400"
+            }">${count}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function selectCategory(catId) {
+      activeCategory = catId;
+      renderCategoryTabs();
+      renderCatalog();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim();
+      const desk = document.getElementById("search-input-desktop");
+      const mob = document.getElementById("search-input-mobile");
+      if (desk && desk.value !== val) desk.value = val;
+      if (mob && mob.value !== val) mob.value = val;
+
+      document.getElementById("clear-search-desktop").classList.toggle("hidden", !searchQuery);
+      document.getElementById("clear-search-mobile").classList.toggle("hidden", !searchQuery);
+
+      renderCatalog();
+    }
+
+    function clearSearch() {
+      handleSearch("");
+    }
+
+    function handleSort(val) {
+      sortBy = val;
+      document.getElementById("sort-select").value = val;
+      document.getElementById("sort-select-mobile").value = val;
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      activeCategory = "Todos";
+      sortBy = "default";
+      document.getElementById("sort-select").value = "default";
+      document.getElementById("sort-select-mobile").value = "default";
+      clearSearch();
+      renderCategoryTabs();
+      renderCatalog();
+    }
+
+    function getFilteredProducts() {
+      let filtered = catalog.filter(product => {
+        const matchesCategory = activeCategory === "Todos" || product.category === activeCategory;
+        if (!matchesCategory) return false;
+
+        if (!searchQuery) return true;
+        const q = searchQuery.toLowerCase();
+        const colorsText = product.variants.map(v => `${v.color} ${v.price}`).join(" ").toLowerCase();
+        const searchable = `${product.name} ${product.brand} ${product.specs} ${product.badge} ${colorsText}`.toLowerCase();
+        return q.split(" ").every(term => searchable.includes(term));
+      });
+
+      if (sortBy === "price-asc") {
+        filtered = [...filtered].sort((a, b) => Math.min(...a.variants.map(v => v.price)) - Math.min(...b.variants.map(v => v.price)));
+      } else if (sortBy === "price-desc") {
+        filtered = [...filtered].sort((a, b) => Math.min(...b.variants.map(v => v.price)) - Math.min(...a.variants.map(v => v.price)));
+      } else if (sortBy === "name-asc") {
+        filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+      }
+
+      return filtered;
+    }
+
+    function renderCatalog() {
+      const container = document.getElementById("catalog-container");
+      const emptyState = document.getElementById("empty-state");
+      const counter = document.getElementById("results-counter");
+      const resetBtn = document.getElementById("reset-filters-btn");
+
+      const items = getFilteredProducts();
+      counter.textContent = `Exibindo ${items.length} modelo${items.length === 1 ? "" : "s"} disponíve${items.length === 1 ? "l" : "is"}`;
+      resetBtn.classList.toggle("hidden", activeCategory === "Todos" && !searchQuery && sortBy === "default");
+
+      if (items.length === 0) {
+        container.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+      emptyState.classList.add("hidden");
+
+      // Agrupar por Marca / Seção quando estiver no modo padrão
+      if (sortBy === "default") {
+        const groups = {};
+        items.forEach(item => {
+          const groupKey = item.brand;
+          if (!groups[groupKey]) groups[groupKey] = [];
+          groups[groupKey].push(item);
+        });
+
+        container.innerHTML = Object.entries(groups).map(([brandName, groupItems]) => `
+          <section class="space-y-3">
+            <div class="flex items-center justify-between border-b rose-border pb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-2.5 h-6 rounded-full rose-gradient-bg"></span>
+                <h2 class="font-display font-bold text-base sm:text-lg text-white tracking-wide uppercase">${brandName}</h2>
+                <span class="text-xs px-2 py-0.5 rounded-full bg-zinc-900 text-[#e5b299] border rose-border">${groupItems.length}</span>
+              </div>
+              <span class="text-[11px] text-zinc-400 hidden sm:inline">${groupItems[0].warranty}</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+              ${groupItems.map(product => renderProductCard(product)).join("")}
+            </div>
+          </section>
+        `).join("");
+      } else {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3.5">
+            ${items.map(product => renderProductCard(product)).join("")}
+          </div>
+        `;
+      }
+    }
+
+    function renderProductCard(product) {
+      const selIdx = selectedVariantIndex[product.id] ?? 0;
+      const activeVariant = product.variants[selIdx] || product.variants[0];
+      const hasPriceVariation = new Set(product.variants.map(v => v.price)).size > 1;
+
+      // Verifica se já está no carrinho nesta cor
+      const cartKey = `${product.id}__${activeVariant.color}`;
+      const inCart = cart.find(c => c.key === cartKey);
+
+      return `
+        <article class="rounded-2xl bg-[#101013] border rose-border rose-border-hover p-4 flex flex-col justify-between transition duration-200">
+          <div>
+            <!-- Topo do Card: Marca e Selo -->
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-[#d49a89]/15 text-[#e5b299]">
+                ${product.brand}
+              </span>
+              <span class="text-[10px] font-medium px-2 py-0.5 rounded-md bg-zinc-900 text-zinc-400 border border-zinc-800 truncate">
+                ${product.badge}
+              </span>
+            </div>
+
+            <!-- Nome e Especificações -->
+            <h3 class="font-bold text-base text-white leading-snug">${product.name}</h3>
+            <p class="text-xs text-[#d49a89] font-medium mt-0.5">${product.specs}</p>
+
+            <!-- Seletor de Cores -->
+            <div class="mt-3.5">
+              <div class="flex items-center justify-between text-[11px] mb-1.5">
+                <span class="text-zinc-400">Cor: <strong class="text-zinc-100">${activeVariant.color}</strong></span>
+                ${hasPriceVariation ? `<span class="text-[10px] text-amber-300/90">Preço varia p/ cor</span>` : ""}
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                ${product.variants.map((variant, idx) => {
+                  const isSelected = idx === selIdx;
+                  const hex = getColorHex(variant.color);
+                  return `
+                    <button type="button"
+                            onclick="selectVariant('${product.id}', ${idx})"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] font-medium border transition ${
+                              isSelected
+                                ? "bg-[#d49a89]/20 border-[#e5b299] text-white shadow-sm"
+                                : "bg-[#17171c] border-zinc-800 text-zinc-300 hover:border-zinc-600"
+                            }">
+                      <span class="w-3 h-3 rounded-full border border-white/30 shrink-0" style="background-color: ${hex};"></span>
+                      <span>${variant.color}</span>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+
+          <!-- Preço Dinâmico e Botão Adicionar -->
+          <div class="mt-4 pt-3 border-t border-zinc-800/80 flex items-center justify-between gap-2">
+            <div>
+              <span class="block text-[10px] text-zinc-500 uppercase">Valor Unitário</span>
+              <span class="text-lg font-extrabold rose-gradient-text tracking-tight">
+                ${formatBRL(activeVariant.price)}
+              </span>
+            </div>
+
+            <button type="button"
+                    onclick="addToCart('${product.id}')"
+                    class="px-3.5 py-2.5 rounded-xl font-bold text-xs transition active:scale-95 flex items-center gap-1.5 ${
+                      inCart
+                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 hover:bg-emerald-500/30"
+                        : "rose-gradient-bg text-black shadow-md shadow-[#d49a89]/15"
+                    }">
+              ${inCart ? `✓ No Pedido (${inCart.qty})` : `+ Adicionar`}
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function selectVariant(productId, variantIdx) {
+      selectedVariantIndex[productId] = variantIdx;
+      renderCatalog();
+    }
+
+    // =========================================================================
+    // 6. GERENCIAMENTO DO CARRINHO / PEDIDO AUTOMÁTICO
+    // =========================================================================
+    function addToCart(productId) {
+      const product = catalog.find(p => p.id === productId);
+      if (!product) return;
+
+      const selIdx = selectedVariantIndex[productId] ?? 0;
+      const variant = product.variants[selIdx] || product.variants[0];
+      const key = `${product.id}__${variant.color}`;
+
+      const existing = cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          productId: product.id,
+          name: product.name,
+          brand: product.brand,
+          specs: product.specs,
+          color: variant.color,
+          price: variant.price,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      renderCatalog();
+      renderCart();
+      updateOrderPreview();
+      showToast(`✅ ${product.name} (${variant.color}) adicionado ao pedido!`);
+    }
+
+    function updateItemQty(key, delta) {
+      const idx = cart.findIndex(item => item.key === key);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+
+      saveCart();
+      renderCatalog();
+      renderCart();
+      updateOrderPreview();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+      renderCatalog();
+      renderCart();
+      updateOrderPreview();
+      showToast("🗑️ Lista de pedido limpa.");
+    }
+
+    function renderCart() {
+      const listEl = document.getElementById("cart-items-list");
+      const clearBtn = document.getElementById("clear-cart-btn");
+
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      const totalValue = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+
+      // Atualiza contadores no cabeçalho, barra flutuante e drawer
+      document.getElementById("header-cart-count").textContent = totalQty;
+      document.getElementById("header-cart-total").textContent = formatBRL(totalValue);
+      document.getElementById("float-cart-count").textContent = `${totalQty} ${totalQty === 1 ? "item" : "itens"}`;
+      document.getElementById("float-cart-total").textContent = formatBRL(totalValue);
+      document.getElementById("drawer-total-price").textContent = formatBRL(totalValue);
+      document.getElementById("drawer-items-summary").textContent = `${totalQty} ${totalQty === 1 ? "aparelho selecionado" : "aparelhos selecionados"}`;
+
+      clearBtn.classList.toggle("hidden", cart.length === 0);
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="rounded-2xl bg-[#131317] border border-dashed rose-border p-6 text-center">
+            <p class="text-sm font-semibold text-zinc-300">Seu pedido está vazio</p>
+            <p class="text-xs text-zinc-500 mt-1">Selecione os aparelhos e cores no catálogo para montar seu pedido automaticamente.</p>
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = cart.map(item => `
+        <div class="rounded-2xl bg-[#141418] border rose-border p-3 flex items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase text-[#e5b299]">${item.brand}</span>
+              <span class="text-zinc-600">•</span>
+              <span class="text-[11px] text-zinc-400 truncate">${item.specs}</span>
+            </div>
+            <p class="font-bold text-sm text-white truncate">${item.name}</p>
+            <div class="flex items-center gap-2 mt-1">
+              <span class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-md bg-black/50 text-zinc-200 border border-zinc-800">
+                <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${getColorHex(item.color)}"></span>
+                ${item.color}
+              </span>
+              <span class="text-xs font-semibold text-[#e5b299]">${formatBRL(item.price)} un.</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col items-end gap-1.5 shrink-0">
+            <div class="flex items-center bg-black rounded-xl border rose-border overflow-hidden">
+              <button onclick="updateItemQty('${item.key}', -1)" class="w-7 h-7 flex items-center justify-center text-zinc-300 hover:bg-zinc-800 font-bold">−</button>
+              <span class="w-7 text-center text-xs font-extrabold text-white">${item.qty}</span>
+              <button onclick="updateItemQty('${item.key}', 1)" class="w-7 h-7 flex items-center justify-center text-[#e5b299] hover:bg-zinc-800 font-bold">+</button>
+            </div>
+            <span class="text-xs font-bold text-white">${formatBRL(item.price * item.qty)}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // =========================================================================
+    // 7. GERAÇÃO AUTOMÁTICA DO RESUMO PARA WHATSAPP
+    // =========================================================================
+    function saveCustomerForm() {
+      const data = {
+        name: document.getElementById("client-name").value,
+        phone: document.getElementById("client-phone").value,
+        city: document.getElementById("client-city").value,
+        payment: document.getElementById("client-payment").value,
+        shipping: document.getElementById("client-shipping").value,
+        notes: document.getElementById("client-notes").value,
+        sellerWhatsapp: document.getElementById("seller-whatsapp").value
+      };
+      try {
+        localStorage.setItem(STORAGE_KEYS.CUSTOMER, JSON.stringify(data));
+      } catch (e) {}
+    }
+
+    function loadCustomerForm() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEYS.CUSTOMER);
+        if (!saved) return;
+        const data = JSON.parse(saved);
+        if (data.name) document.getElementById("client-name").value = data.name;
+        if (data.phone) document.getElementById("client-phone").value = data.phone;
+        if (data.city) document.getElementById("client-city").value = data.city;
+        if (data.payment) document.getElementById("client-payment").value = data.payment;
+        if (data.shipping) document.getElementById("client-shipping").value = data.shipping;
+        if (data.notes) document.getElementById("client-notes").value = data.notes;
+        if (data.sellerWhatsapp) document.getElementById("seller-whatsapp").value = data.sellerWhatsapp;
+      } catch (e) {}
+    }
+
+    function generateFormattedOrderText() {
+      const name = document.getElementById("client-name").value.trim() || "Não informado";
+      const phone = document.getElementById("client-phone").value.trim() || "Não informado";
+      const city = document.getElementById("client-city").value.trim() || "Não informado";
+      const payment = document.getElementById("client-payment").value;
+      const shipping = document.getElementById("client-shipping").value;
+      const notes = document.getElementById("client-notes").value.trim();
+
+      const totalQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      const totalVal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+
+      let lines = [];
+      lines.push(`✨ *PEDIDO DIGITAL CELULARES E ACESSÓRIOS* ✨`);
+      lines.push(`📅 Tabela Ref.: ${catalogDate}`);
+      lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+      lines.push(`👤 *Cliente/Loja:* ${name}`);
+      lines.push(`📱 *WhatsApp:* ${phone}`);
+      lines.push(`📍 *Cidade/UF:* ${city}`);
+      lines.push(`💳 *Pagamento:* ${payment}`);
+      lines.push(`🚚 *Envio:* ${shipping}`);
+      if (notes) lines.push(`📝 *Obs.:* ${notes}`);
+      lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+      lines.push(`🛒 *ITENS DO PEDIDO (${totalQty} un.):*`);
+      lines.push(``);
+
+      if (cart.length === 0) {
+        lines.push(`_(Nenhum aparelho adicionado ainda)_`);
+      } else {
+        cart.forEach((item, index) => {
+          lines.push(`*${index + 1}. ${item.name}* (${item.specs})`);
+          lines.push(`   🎨 Cor: *${item.color}* | Qtd: *${item.qty}x*`);
+          lines.push(`   💲 Unit.: ${formatBRL(item.price)} | Sub.: *${formatBRL(item.price * item.qty)}*`);
+        });
+      }
+
+      lines.push(``);
+      lines.push(`━━━━━━━━━━━━━━━━━━━━`);
+      lines.push(`💰 *TOTAL DO PEDIDO: ${formatBRL(totalVal)}*`);
+      lines.push(`📦 _Ciente: Envio por conta e responsabilidade do comprador._`);
+
+      return lines.join("\n");
+    }
+
+    function updateOrderPreview() {
+      const previewEl = document.getElementById("order-text-preview");
+      if (previewEl) {
+        previewEl.textContent = generateFormattedOrderText();
+      }
+    }
+
+    function copyOrderToClipboard() {
+      if (cart.length === 0) {
+        showToast("⚠️ Adicione pelo menos 1 aparelho antes de copiar o pedido.");
+        return;
+      }
+      const text = generateFormattedOrderText();
+      const tempTextArea = document.createElement("textarea");
+      tempTextArea.value = text;
+      tempTextArea.style.position = "fixed";
+      tempTextArea.style.left = "-9999px";
+      document.body.appendChild(tempTextArea);
+      tempTextArea.select();
+      try {
+        document.execCommand("copy");
+        showToast("📋 Pedido copiado! Cole agora no WhatsApp do fornecedor.");
+      } catch (err) {
+        showToast("❌ Não foi possível copiar automaticamente. Selecione o texto acima.");
+      }
+      document.body.removeChild(tempTextArea);
+    }
+
+    function sendOrderToWhatsApp() {
+      if (cart.length === 0) {
+        showToast("⚠️ Adicione pelo menos 1 aparelho antes de enviar o pedido.");
+        return;
+      }
+      const name = document.getElementById("client-name").value.trim();
+      const city = document.getElementById("client-city").value.trim();
+
+      if (!name || !city) {
+        showToast("⚠️ Preencha seu Nome/Loja e Cidade/UF para agilizar o atendimento!");
+        document.getElementById("client-name").focus();
+        return;
+      }
+
+      const text = encodeURIComponent(generateFormattedOrderText());
+      const rawSeller = document.getElementById("seller-whatsapp").value.replace(/\D/g, "");
+      const url = rawSeller
+        ? `https://wa.me/${rawSeller}?text=${text}`
+        : `https://api.whatsapp.com/send?text=${text}`;
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    // =========================================================================
+    // 8. CONTROLE DO DRAWER E MODAL DE ATUALIZAÇÃO DE TABELA
+    // =========================================================================
+    function toggleCartDrawer(open) {
+      const overlay = document.getElementById("cart-drawer-overlay");
+      const drawer = document.getElementById("cart-drawer");
+
+      if (open) {
+        updateOrderPreview();
+        overlay.classList.remove("hidden");
+        setTimeout(() => {
+          overlay.classList.remove("opacity-0");
+          drawer.classList.remove("translate-x-full");
+        }, 10);
+      } else {
+        overlay.classList.add("opacity-0");
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+        }, 300);
+      }
+    }
+
+    function openUpdateModal() {
+      const modal = document.getElementById("update-modal");
+      document.getElementById("new-table-date").value = catalogDate;
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeUpdateModal() {
+      const modal = document.getElementById("update-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function restoreDefaultCatalog() {
+      localStorage.removeItem(STORAGE_KEYS.CATALOG);
+      localStorage.removeItem(STORAGE_KEYS.DATE);
+      catalog = JSON.parse(JSON.stringify(DEFAULT_CATALOG));
+      catalogDate = DEFAULT_DATE;
+      document.getElementById("catalog-date-badge").textContent = catalogDate;
+      selectedVariantIndex = {};
+      renderCategoryTabs();
+      renderCatalog();
+      updateOrderPreview();
+      closeUpdateModal();
+      showToast("✅ Tabela original de 08/12/2026 restaurada!");
+    }
+
+    // Parser inteligente para futuras atualizações de tabela via texto colado
+    function processRawTable() {
+      const raw = document.getElementById("raw-table-input").value.trim();
+      const newDate = document.getElementById("new-table-date").value.trim() || catalogDate;
+
+      if (!raw) {
+        showToast("⚠️ Cole o texto da nova tabela antes de processar.");
+        return;
+      }
+
+      const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const parsedProducts = [];
+
+      let currentBrand = "Apple";
+      let currentCategory = "Apple";
+      let currentWarranty = "Lacrado • 1 Ano Garantia Apple";
+      let currentBadge = "Lacrado";
+      let currentProduct = null;
+
+      const parsePrice = (str) => {
+        const match = str.match(/(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{2})?)/);
+        if (!match) return null;
+        let numStr = match[1];
+        // Normaliza formatos como 13.150,00 ou 21,600,00 ou 15.500,00
+        numStr = numStr.replace(/[.,]\d{2}$/, "");
+        numStr = numStr.replace(/[.,]/g, "");
+        return parseInt(numStr, 10);
+      };
+
+      const cleanColorName = (str) => {
+        return str
+          .replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}🖤🤍🍷💙🩶🧡💛💜💚🩷▪️▸—\-$0-9.,\s]+/gu, "")
+          .replace(/[—\-$].*$/, "")
+          .trim();
+      };
+
+      for (let line of lines) {
+        const upper = line.toUpperCase();
+
+        // Detecta troca de seção/marca
+        if (upper.includes("IPHONE") && (upper.includes("LACRADO") || upper.includes("GARANTIA") || upper.includes("ESIM"))) {
+          currentBrand = "Apple";
+          currentCategory = "Apple";
+          currentWarranty = "Lacrado • 1 Ano Garantia Apple";
+          currentBadge = "1 Ano Garantia Apple";
+          continue;
+        }
+        if (upper.includes("XIAOMI") && !upper.includes("TABLET")) {
+          currentBrand = "Xiaomi";
+          currentCategory = "Xiaomi";
+          currentWarranty = "Lacrado • Sem Garantia";
+          currentBadge = "Global • Lacrado";
+          continue;
+        }
+        if (upper.includes("TABLET")) {
+          currentBrand = "Xiaomi";
+          currentCategory = "Tablets";
+          currentWarranty = "Lacrado • Sem Garantia";
+          currentBadge = "Tablet Global";
+          continue;
+        }
+        if (upper.includes("REALME")) {
+          currentBrand = "Realme";
+          currentCategory = "Realme";
+          currentWarranty = "Com Selo Anatel";
+          currentBadge = "Com Anatel";
+          continue;
+        }
+        if (upper.includes("HONOR")) {
+          currentBrand = "Honor";
+          currentCategory = "Honor";
+          currentWarranty = "Global • 2 Anos de Garantia";
+          currentBadge = "2 Anos Garantia";
+          continue;
+        }
+        if (upper.includes("HUAWEI")) {
+          currentBrand = "Huawei";
+          currentCategory = "Huawei";
+          currentWarranty = "Lacrado • Sem Fonte";
+          currentBadge = "Huawei";
+          continue;
+        }
+        if (upper.includes("INFINIX")) {
+          currentBrand = "Infinix";
+          currentCategory = "Outros";
+          currentWarranty = "Lacrado • Sem Garantia";
+          currentBadge = "Global";
+          continue;
+        }
+        if (upper.includes("BLACKVIEW")) {
+          currentBrand = "Blackview";
+          currentCategory = "Outros";
+          currentWarranty = "Lacrado • Sem Garantia";
+          currentBadge = "Global";
+          continue;
+        }
+        if (upper.includes("HOTWAV")) {
+          currentBrand = "Hotwav";
+          currentCategory = "Outros";
+          currentWarranty = "Lacrado • Sem Garantia";
+          currentBadge = "Global";
+          continue;
+        }
+
+        // Detecta cabeçalho de produto (▸ ou ▪️ ou linha com capacidade e $)
+        const isHeaderMarker = line.startsWith("▸") || line.startsWith("▪️") || /^IPHONE\s+\d/i.test(line);
+        if (isHeaderMarker) {
+          if (currentProduct && currentProduct.variants.length > 0) {
+            parsedProducts.push(currentProduct);
+          }
+
+          let rawHeader = line.replace(/^[▸▪️\s]+/, "").trim();
+          let basePrice = null;
+
+          if (rawHeader.includes("$") || rawHeader.includes("—")) {
+            const parts = rawHeader.split(/[—$]/);
+            rawHeader = parts[0].trim();
+            basePrice = parsePrice(line.slice(parts[0].length));
+          }
+
+          let detectedBrand = currentBrand;
+          let detectedCat = currentCategory;
+          if (/^POCO\b/i.test(rawHeader)) { detectedBrand = "POCO"; detectedCat = "Xiaomi"; }
+          if (/PAD|MATEPAD/i.test(rawHeader)) { detectedCat = "Tablets"; }
+
+          // Separa nome e especificações
+          let name = rawHeader;
+          let specs = "Global";
+          if (rawHeader.includes("•")) {
+            const sp = rawHeader.split("•");
+            name = sp[0].trim();
+            specs = sp.slice(1).join(" • ").trim();
+          } else if (rawHeader.includes("(")) {
+            const idxP = rawHeader.indexOf("(");
+            name = rawHeader.slice(0, idxP).trim();
+            specs = rawHeader.slice(idxP).trim();
+          }
+
+          currentProduct = {
+            id: `custom-${parsedProducts.length}-${Date.now()}`,
+            category: detectedCat,
+            brand: detectedBrand,
+            name,
+            specs,
+            badge: currentBadge,
+            warranty: currentWarranty,
+            basePrice,
+            variants: []
+          };
+          continue;
+        }
+
+        // Linha de cor (com ou sem preço próprio)
+        if (currentProduct && !line.startsWith("━") && !line.startsWith("📦") && !line.startsWith("👇") && !line.startsWith("http")) {
+          const priceInLine = parsePrice(line);
+          const colorText = cleanColorName(line);
+          if (colorText && colorText.length >= 2 && colorText.length <= 28) {
+            const finalPrice = priceInLine || currentProduct.basePrice;
+            if (finalPrice) {
+              currentProduct.variants.push({
+                color: colorText.replace(/\b\w/g, l => l.toUpperCase()),
+                price: finalPrice
+              });
+            }
+          }
+        }
+      }
+
+      if (currentProduct && currentProduct.variants.length > 0) {
+        parsedProducts.push(currentProduct);
+      }
+
+      if (parsedProducts.length === 0) {
+        showToast("⚠️ Não foi possível identificar produtos válidos no texto colado.");
+        return;
+      }
+
+      catalog = parsedProducts;
+      catalogDate = newDate;
+      localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalog));
+      localStorage.setItem(STORAGE_KEYS.DATE, catalogDate);
+      document.getElementById("catalog-date-badge").textContent = catalogDate;
+
+      selectedVariantIndex = {};
+      renderCategoryTabs();
+      renderCatalog();
+      updateOrderPreview();
+      closeUpdateModal();
+      showToast(`🎉 Tabela atualizada com ${catalog.length} modelos (${catalogDate})!`);
+    }
+
+    // =========================================================================
+    // 9. NOTIFICAÇÃO TOAST
+    // =========================================================================
+    function showToast(message) {
+      const container = document.getElementById("toast-container");
+      const toast = document.createElement("div");
+      toast.className = "bg-[#191615] border border-[#e5b299]/60 text-white text-xs sm:text-sm font-medium px-4 py-3 rounded-2xl shadow-2xl flex items-center justify-center text-center transition-all duration-300 opacity-0 translate-y-2";
+      toast.textContent = message;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove("opacity-0", "translate-y-2");
+      });
+
+      setTimeout(() => {
+        toast.classList.add("opacity-0", "translate-y-2");
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
+    }
+  </script>
+</body>
+</html>
